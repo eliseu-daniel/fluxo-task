@@ -1,0 +1,262 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TipoUsuario {
+  gestor
+  funcionario
+}
+
+enum StatusUsuario {
+  ativo
+  inativo
+}
+
+enum StatusTarefa {
+  backlog
+  disponiveis
+  em_andamento
+  em_revisao
+  concluidas
+  bloqueadas
+}
+
+enum PrioridadeTarefa {
+  baixa
+  media
+  alta
+  urgente
+}
+
+model Setor {
+  id        Int       @id @default(autoincrement())
+  nome      String    @unique
+  descricao String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  usuarios  Usuario[]
+  tarefas   Tarefa[]
+
+  @@map("setores")
+}
+
+model Usuario {
+  id        Int          @id @default(autoincrement())
+  nome      String
+  email     String       @unique
+  senha     String
+  tipo      TipoUsuario  @default(funcionario)
+  cargo     String?
+  setorId   Int?         @map("setor_id")
+  setor     Setor?       @relation(fields: [setorId], references: [id])
+  status    StatusUsuario @default(ativo)
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  tarefasCriadas     Tarefa[]           @relation("criador")
+  tarefasResponsavel Tarefa[]           @relation("responsavel")
+  comentarios        Comentario[]
+  comentarioMencoes  ComentarioMencao[]
+  historico          Historico[]
+  notificacoes       Notificacao[]
+  horasTrabalhadas   HoraTrabalhada[]
+  templates          Template[]
+  logs               LogSistema[]
+
+  @@map("usuarios")
+}
+
+model Etiqueta {
+  id      Int             @id @default(autoincrement())
+  nome    String          @unique
+  cor     String          @default("#6b7280")
+  tarefas TarefaEtiqueta[]
+
+  @@map("etiquetas")
+}
+
+model Tarefa {
+  id            Int              @id @default(autoincrement())
+  titulo        String
+  descricao     String?
+  status        StatusTarefa     @default(backlog)
+  prioridade    PrioridadeTarefa @default(media)
+  prazo         DateTime?
+  criadorId     Int              @map("criador_id")
+  responsavelId Int?             @map("responsavel_id")
+  setorId       Int?             @map("setor_id")
+  percentual    Int              @default(0)
+  createdAt     DateTime         @default(now()) @map("created_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+
+  criador          Usuario           @relation("criador", fields: [criadorId], references: [id])
+  responsavel      Usuario?          @relation("responsavel", fields: [responsavelId], references: [id])
+  setor            Setor?            @relation(fields: [setorId], references: [id])
+  etiquetas        TarefaEtiqueta[]
+  checklists       Checklist[]
+  comentarios      Comentario[]
+  anexos           Anexo[]
+  historico        Historico[]
+  notificacoes     Notificacao[]
+  horasTrabalhadas HoraTrabalhada[]
+  dependencias     Dependencia[]     @relation("dependencia_tarefa")
+  dependeDe        Dependencia[]     @relation("dependencia_depende_de")
+  subtarefasPai    Subtarefa[]       @relation("subtarefa_pai")
+  subtarefasFilha  Subtarefa[]       @relation("subtarefa_filha")
+
+  @@map("tarefas")
+}
+
+model TarefaEtiqueta {
+  tarefaId   Int     @map("tarefa_id")
+  etiquetaId Int     @map("etiqueta_id")
+  tarefa     Tarefa  @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+  etiqueta   Etiqueta @relation(fields: [etiquetaId], references: [id], onDelete: Cascade)
+
+  @@id([tarefaId, etiquetaId])
+  @@map("tarefa_etiquetas")
+}
+
+model Checklist {
+  id        Int     @id @default(autoincrement())
+  tarefaId  Int     @map("tarefa_id")
+  descricao String
+  concluido Boolean @default(false)
+  posicao   Int     @default(0)
+  tarefa    Tarefa  @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+
+  @@map("checklists")
+}
+
+model Comentario {
+  id        Int               @id @default(autoincrement())
+  tarefaId  Int               @map("tarefa_id")
+  usuarioId Int               @map("usuario_id")
+  mensagem  String
+  createdAt DateTime          @default(now()) @map("created_at")
+  tarefa    Tarefa            @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+  usuario   Usuario           @relation(fields: [usuarioId], references: [id])
+  mencoes   ComentarioMencao[]
+
+  @@map("comentarios")
+}
+
+model ComentarioMencao {
+  id           Int       @id @default(autoincrement())
+  comentarioId Int       @map("comentario_id")
+  usuarioId    Int       @map("usuario_id")
+  comentario   Comentario @relation(fields: [comentarioId], references: [id], onDelete: Cascade)
+  usuario      Usuario   @relation(fields: [usuarioId], references: [id])
+
+  @@unique([comentarioId, usuarioId])
+  @@map("comentario_mencoes")
+}
+
+model Anexo {
+  id        Int      @id @default(autoincrement())
+  tarefaId  Int      @map("tarefa_id")
+  nome      String
+  caminho   String
+  tipo      String?
+  tamanho   BigInt?
+  createdAt DateTime @default(now()) @map("created_at")
+  tarefa    Tarefa   @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+
+  @@map("anexos")
+}
+
+model Historico {
+  id        Int      @id @default(autoincrement())
+  tarefaId  Int      @map("tarefa_id")
+  usuarioId Int?     @map("usuario_id")
+  acao      String
+  descricao String?
+  createdAt DateTime @default(now()) @map("created_at")
+  tarefa    Tarefa   @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  @@map("historico")
+}
+
+model Dependencia {
+  id          Int  @id @default(autoincrement())
+  tarefaId    Int  @map("tarefa_id")
+  dependeDeId Int  @map("depende_de_id")
+  tarefa      Tarefa @relation("dependencia_tarefa", fields: [tarefaId], references: [id], onDelete: Cascade)
+  dependeDe   Tarefa @relation("dependencia_depende_de", fields: [dependeDeId], references: [id], onDelete: Cascade)
+
+  @@unique([tarefaId, dependeDeId])
+  @@map("dependencias")
+}
+
+model Subtarefa {
+  id            Int  @id @default(autoincrement())
+  tarefaPaiId   Int  @map("tarefa_pai_id")
+  tarefaFilhaId Int  @map("tarefa_filha_id")
+  tarefaPai     Tarefa @relation("subtarefa_pai", fields: [tarefaPaiId], references: [id], onDelete: Cascade)
+  tarefaFilha   Tarefa @relation("subtarefa_filha", fields: [tarefaFilhaId], references: [id], onDelete: Cascade)
+
+  @@unique([tarefaPaiId, tarefaFilhaId])
+  @@map("subtarefas")
+}
+
+model Notificacao {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int      @map("usuario_id")
+  tarefaId  Int?     @map("tarefa_id")
+  mensagem  String
+  lida      Boolean  @default(false)
+  tipo      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tarefa    Tarefa?  @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+
+  @@map("notificacoes")
+}
+
+model HoraTrabalhada {
+  id        Int      @id @default(autoincrement())
+  tarefaId  Int      @map("tarefa_id")
+  usuarioId Int      @map("usuario_id")
+  inicio    DateTime
+  pausa     DateTime?
+  termino   DateTime?
+  createdAt DateTime @default(now()) @map("created_at")
+  tarefa    Tarefa   @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+
+  @@map("horas_trabalhadas")
+}
+
+model Template {
+  id        Int      @id @default(autoincrement())
+  nome      String   @unique
+  descricao String?
+  checklist Json?
+  criadorId Int      @map("criador_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  criador   Usuario  @relation(fields: [criadorId], references: [id])
+
+  @@map("templates")
+}
+
+model LogSistema {
+  id          Int      @id @default(autoincrement())
+  usuarioId   Int?     @map("usuario_id")
+  acao        String
+  entidade    String
+  entidadeId  Int?     @map("entidade_id")
+  descricao   String?
+  dadosAntes  Json?    @map("dados_antes")
+  dadosDepois Json?    @map("dados_depois")
+  ip          String?
+  userAgent   String?  @map("user_agent")
+  createdAt   DateTime @default(now()) @map("created_at")
+  usuario     Usuario? @relation(fields: [usuarioId], references: [id])
+
+  @@map("logs_sistema")
+}
