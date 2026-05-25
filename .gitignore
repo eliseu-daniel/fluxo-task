@@ -1,3 +1,53 @@
-/node_modules
+# Dependencies
+node_modules/
+.pnpm-store/
+.npm
 
+# Environment
 .env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Prisma
+prisma/migrations/
+.prisma/
+
+# Runtime data
+pids/
+*.seed
+*.pid.lock
+
+# Uploads (arquivos de usuário)
+uploads/
+!uploads/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.bak
+*.tmp

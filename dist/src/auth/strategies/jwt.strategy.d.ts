@@ -12,9 +12,9 @@ export declare class JwtStrategy extends JwtStrategy_base {
         nome: string;
         id: number;
         email: string;
-        tipo: import(".prisma/client").$Enums.TipoUsuario;
+        tipo: import("@prisma/client").$Enums.TipoUsuario;
         cargo: string | null;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
         setorId: number | null;
     }>;
 }

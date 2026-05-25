@@ -11,7 +11,7 @@ export declare class DependenciasController {
     findAll(tarefaId: number): Promise<({
         dependeDe: {
             id: number;
-            status: import(".prisma/client").$Enums.StatusTarefa;
+            status: import("@prisma/client").$Enums.StatusTarefa;
             titulo: string;
         };
     } & {

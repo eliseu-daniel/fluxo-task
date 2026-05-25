@@ -22,8 +22,8 @@ export declare class ComentariosController {
         createdAt: Date;
         id: number;
         tarefaId: number;
-        usuarioId: number;
         mensagem: string;
+        usuarioId: number;
     }>;
     findAll(tarefaId: number): Promise<({
         usuario: {
@@ -44,14 +44,14 @@ export declare class ComentariosController {
         createdAt: Date;
         id: number;
         tarefaId: number;
-        usuarioId: number;
         mensagem: string;
+        usuarioId: number;
     })[]>;
     remove(id: number): Promise<{
         createdAt: Date;
         id: number;
         tarefaId: number;
-        usuarioId: number;
         mensagem: string;
+        usuarioId: number;
     }>;
 }

@@ -10,7 +10,7 @@ export declare class AuthService {
             id: number;
             nome: string;
             email: string;
-            tipo: import(".prisma/client").$Enums.TipoUsuario;
+            tipo: import("@prisma/client").$Enums.TipoUsuario;
             cargo: string | null;
             setorId: number | null;
         };
@@ -22,9 +22,9 @@ export declare class AuthService {
         nome: string;
         id: number;
         email: string;
-        tipo: import(".prisma/client").$Enums.TipoUsuario;
+        tipo: import("@prisma/client").$Enums.TipoUsuario;
         cargo: string | null;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
         setorId: number | null;
     } | null>;
 }

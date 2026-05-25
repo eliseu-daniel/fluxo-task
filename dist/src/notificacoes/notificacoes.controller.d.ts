@@ -12,8 +12,8 @@ export declare class NotificacoesController {
         id: number;
         tipo: string | null;
         tarefaId: number | null;
-        usuarioId: number;
         mensagem: string;
+        usuarioId: number;
         lida: boolean;
     })[]>;
     contarNaoLidas(user: any): Promise<{
@@ -24,8 +24,8 @@ export declare class NotificacoesController {
         id: number;
         tipo: string | null;
         tarefaId: number | null;
-        usuarioId: number;
         mensagem: string;
+        usuarioId: number;
         lida: boolean;
     }>;
     marcarTodasLidas(user: any): Promise<{

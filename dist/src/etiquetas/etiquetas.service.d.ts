@@ -9,7 +9,7 @@ export declare class EtiquetasService {
         id: number;
         cor: string;
     }>;
-    findAll(): import(".prisma/client").Prisma.PrismaPromise<{
+    findAll(): import("@prisma/client").Prisma.PrismaPromise<{
         nome: string;
         id: number;
         cor: string;

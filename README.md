@@ -89,6 +89,191 @@ pnpm start:dev
 
 A API roda em `http://localhost:3000/api`
 
+## Rodar com Docker Compose
+
+### Pré-requisitos
+
+- **Docker** e **Docker Compose** instalados
+- Arquivo `.env` configurado (obrigatório)
+
+### Passo 1: Configurar o arquivo `.env`
+
+```bash
+cp .env_example .env
+```
+
+Editar se necessário. Padrão está pronto para Docker.
+
+### Passo 2: Resetar o PostgreSQL (primeira execução)
+
+```bash
+# Parar e remover containers + volumes
+docker compose down -v
+
+# Iniciar apenas o PostgreSQL
+docker compose up -d postgres
+
+# Aguardar PostgreSQL ficar pronto (~10s)
+sleep 10
+```
+
+### Passo 3: Iniciar o backend
+
+```bash
+docker compose up -d backend
+```
+
+Isso inicia o container do backend.
+
+### Passo 4: Acompanhar o progresso
+
+```bash
+docker compose logs -f backend
+```
+
+### Passo 5: Criar as migrations e tabelas
+
+```bash
+docker compose exec backend pnpm exec prisma migrate dev --name init
+```
+
+Isso cria o diretório `prisma/migrations/`, gera a migration inicial, e cria as tabelas no banco.
+
+### Passo 6: Popular o banco de dados
+
+```bash
+docker compose exec backend pnpm exec ts-node prisma/seed.ts
+```
+
+Isso cria:
+
+- Setores: Administrativo, Desenvolvimento, Marketing, Design, Suporte
+- Usuário admin: `admin@fluxotask.com` / `123456`
+- Etiquetas: urgente, bug, melhoria, financeiro, marketing, etc.
+
+### ✅ Pronto!
+
+A API estará disponível em `http://localhost:3000/api`
+
+**Login padrão:**
+
+```
+Email: admin@fluxotask.com
+Senha: 123456
+```
+
+### Por que resetar o PostgreSQL?
+
+Quando você inicia `docker compose up -d` pela primeira vez, o PostgreSQL é criado mas pode ficar com estado inconsistente (problema de collation). Resetar com `docker compose down -v` limpa completamente e permite um setup limpo da migration.
+
+### O que cada container faz
+
+| Container            | Imagem               | Função                          |
+| -------------------- | -------------------- | ------------------------------- |
+| `fluxotask_postgres` | `postgres:16-alpine` | Banco de dados                  |
+| `fluxotask_backend`  | Dockerfile local     | API NestJS (Node 22, pnpm 9.15) |
+
+**Sequência de inicialização do backend:**
+
+1. Instala dependências (`pnpm install`)
+2. Gera cliente Prisma (`pnpm exec prisma generate`)
+3. Executa migrations (`pnpm exec prisma migrate deploy`)
+4. Inicia servidor (`pnpm start:dev`)
+
+### Volumes
+
+| Volume                 | Objetivo                            |
+| ---------------------- | ----------------------------------- |
+| `postgres_data`        | Persistência do banco de dados      |
+| `node_modules` (named) | Cache de dependências (performance) |
+| `./uploads` (bind)     | Arquivos enviados pelos usuários    |
+| `.` (bind)             | Código-fonte (live reload)          |
+
+### Comandos Úteis
+
+```bash
+# Ver status dos containers
+docker-compose ps
+
+# Visualizar logs
+docker-compose logs -f backend          # apenas backend
+docker-compose logs -f postgres         # apenas postgres
+docker-compose logs -f                  # todos
+
+# Terminal do backend
+docker-compose exec backend sh
+
+# Executar comandos no backend
+docker-compose exec backend pnpm exec prisma studio    # Interface gráfica do BD
+docker-compose exec backend pnpm build                 # Compilar
+docker-compose exec backend pnpm lint                  # Linter
+
+# Parar containers
+docker-compose down                     # Mantém volumes
+docker-compose down -v                  # Remove tudo (limpa BD)
+
+# Reconstruir imagem
+docker-compose build
+
+# Reiniciar um container
+docker-compose restart backend
+```
+
+### Solução de Problemas
+
+**Porta 3000 já em uso:**
+
+```bash
+# Usar porta diferente
+PORT=3001 docker-compose up -d
+```
+
+**Porta 5432 já em uso:**
+
+```bash
+# Usar porta diferente no .env
+POSTGRES_PORT=5433
+docker-compose up -d
+```
+
+**Resetar banco de dados:**
+
+```bash
+docker-compose down -v    # Remove tudo
+docker-compose up -d      # Cria novo
+```
+
+**Ver qual container falhou:**
+
+```bash
+docker-compose logs backend
+docker-compose logs postgres
+```
+
+### Detalhes Técnicos
+
+#### Dockerfile
+
+- **Base:** `node:22-alpine` — imagem leve e otimizada
+- **pnpm:** Versão **9.15.4** (fixada para evitar incompatibilidades)
+- **Estratégia de cache:**
+  - Copia `package.json` e `pnpm-lock.yaml` primeiro
+  - Instala dependências (reutiliza cache se não houver mudanças)
+  - Copia projeto completo
+- **Comando padrão:** `sh` (sem inicialização automática)
+  - A inicialização é controlada pelo `docker-compose.yml`
+
+#### Docker Compose
+
+- **PostgreSQL 16** com alpine (otimizado, ~40MB)
+- **Volumes nomeados:**
+  - `node_modules` — evita sincronização lenta com host (Windows/Mac)
+  - `postgres_data` — persiste dados entre reinicializações
+  - `./uploads` — bind mount para acesso no host
+  - `.` (projeto) — bind mount com live reload
+- **Network:** Automática (containers se comunicam pelo nome)
+- **Dependências:** backend aguarda postgres estar saudável antes de iniciar
+
 ## Scripts Disponíveis
 
 | Comando                        | Descrição                                   |

@@ -11,7 +11,7 @@ export declare class SubtarefasService {
     findAll(tarefaPaiId: number): Promise<({
         tarefaFilha: {
             id: number;
-            status: import(".prisma/client").$Enums.StatusTarefa;
+            status: import("@prisma/client").$Enums.StatusTarefa;
             titulo: string;
         };
     } & {

@@ -9,9 +9,9 @@ export declare class UsersService {
         createdAt: Date;
         id: number;
         email: string;
-        tipo: import(".prisma/client").$Enums.TipoUsuario;
+        tipo: import("@prisma/client").$Enums.TipoUsuario;
         cargo: string | null;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
         setorId: number | null;
     }>;
     findAll(): Promise<{
@@ -19,9 +19,9 @@ export declare class UsersService {
         createdAt: Date;
         id: number;
         email: string;
-        tipo: import(".prisma/client").$Enums.TipoUsuario;
+        tipo: import("@prisma/client").$Enums.TipoUsuario;
         cargo: string | null;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
         setorId: number | null;
     }[]>;
     findAllFuncionarios(): Promise<{
@@ -30,7 +30,7 @@ export declare class UsersService {
         id: number;
         email: string;
         cargo: string | null;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
         setorId: number | null;
     }[]>;
     findOne(id: number): Promise<{
@@ -38,9 +38,9 @@ export declare class UsersService {
         createdAt: Date;
         id: number;
         email: string;
-        tipo: import(".prisma/client").$Enums.TipoUsuario;
+        tipo: import("@prisma/client").$Enums.TipoUsuario;
         cargo: string | null;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
         setorId: number | null;
     }>;
     update(id: number, dto: UpdateUserDto): Promise<{
@@ -48,9 +48,9 @@ export declare class UsersService {
         createdAt: Date;
         id: number;
         email: string;
-        tipo: import(".prisma/client").$Enums.TipoUsuario;
+        tipo: import("@prisma/client").$Enums.TipoUsuario;
         cargo: string | null;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
         setorId: number | null;
     }>;
     updateProfile(id: number, dados: {
@@ -61,21 +61,21 @@ export declare class UsersService {
         nome: string;
         id: number;
         email: string;
-        tipo: import(".prisma/client").$Enums.TipoUsuario;
+        tipo: import("@prisma/client").$Enums.TipoUsuario;
         cargo: string | null;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
         setorId: number | null;
     }>;
     desativar(id: number): Promise<{
         nome: string;
         id: number;
         email: string;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
     }>;
     ativar(id: number): Promise<{
         nome: string;
         id: number;
         email: string;
-        status: import(".prisma/client").$Enums.StatusUsuario;
+        status: import("@prisma/client").$Enums.StatusUsuario;
     }>;
 }

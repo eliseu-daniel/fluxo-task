@@ -9,7 +9,7 @@ export declare class AuthController {
             id: number;
             nome: string;
             email: string;
-            tipo: import(".prisma/client").$Enums.TipoUsuario;
+            tipo: import("@prisma/client").$Enums.TipoUsuario;
             cargo: string | null;
             setorId: number | null;
         };

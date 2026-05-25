@@ -10,7 +10,7 @@ export declare class SetoresController {
         createdAt: Date;
         id: number;
     }>;
-    findAll(): import(".prisma/client").Prisma.PrismaPromise<{
+    findAll(): import("@prisma/client").Prisma.PrismaPromise<{
         nome: string;
         descricao: string | null;
         createdAt: Date;

@@ -11,7 +11,7 @@ export declare class TemplatesService {
         checklist: import("@prisma/client/runtime/library").JsonValue | null;
         criadorId: number;
     }>;
-    findAll(): import(".prisma/client").Prisma.PrismaPromise<{
+    findAll(): import("@prisma/client").Prisma.PrismaPromise<{
         nome: string;
         descricao: string | null;
         createdAt: Date;

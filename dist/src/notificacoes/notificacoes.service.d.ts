@@ -12,8 +12,8 @@ export declare class NotificacoesService {
         id: number;
         tipo: string | null;
         tarefaId: number | null;
-        usuarioId: number;
         mensagem: string;
+        usuarioId: number;
         lida: boolean;
     })[]>;
     marcarLida(id: number, usuarioId: number): Promise<{
@@ -21,8 +21,8 @@ export declare class NotificacoesService {
         id: number;
         tipo: string | null;
         tarefaId: number | null;
-        usuarioId: number;
         mensagem: string;
+        usuarioId: number;
         lida: boolean;
     }>;
     marcarTodasLidas(usuarioId: number): Promise<{
@@ -36,8 +36,8 @@ export declare class NotificacoesService {
         id: number;
         tipo: string | null;
         tarefaId: number | null;
-        usuarioId: number;
         mensagem: string;
+        usuarioId: number;
         lida: boolean;
     }>;
 }

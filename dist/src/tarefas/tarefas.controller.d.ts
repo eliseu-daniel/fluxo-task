@@ -22,11 +22,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
@@ -64,11 +64,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
@@ -101,11 +101,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
@@ -135,8 +135,8 @@ export declare class TarefasController {
             createdAt: Date;
             id: number;
             tarefaId: number;
-            usuarioId: number;
             mensagem: string;
+            usuarioId: number;
         })[];
         historico: ({
             usuario: {
@@ -188,7 +188,7 @@ export declare class TarefasController {
         dependencias: ({
             dependeDe: {
                 id: number;
-                status: import(".prisma/client").$Enums.StatusTarefa;
+                status: import("@prisma/client").$Enums.StatusTarefa;
                 titulo: string;
             };
         } & {
@@ -199,7 +199,7 @@ export declare class TarefasController {
         dependeDe: ({
             tarefa: {
                 id: number;
-                status: import(".prisma/client").$Enums.StatusTarefa;
+                status: import("@prisma/client").$Enums.StatusTarefa;
                 titulo: string;
             };
         } & {
@@ -211,11 +211,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
@@ -248,11 +248,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
@@ -262,11 +262,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
@@ -281,11 +281,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
@@ -295,11 +295,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
@@ -314,11 +314,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
@@ -328,11 +328,11 @@ export declare class TarefasController {
         descricao: string | null;
         createdAt: Date;
         id: number;
-        status: import(".prisma/client").$Enums.StatusTarefa;
+        status: import("@prisma/client").$Enums.StatusTarefa;
         updatedAt: Date;
         setorId: number | null;
         titulo: string;
-        prioridade: import(".prisma/client").$Enums.PrioridadeTarefa;
+        prioridade: import("@prisma/client").$Enums.PrioridadeTarefa;
         prazo: Date | null;
         responsavelId: number | null;
         percentual: number;
